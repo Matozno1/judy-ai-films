@@ -185,6 +185,25 @@ code{font-family:"JetBrains Mono",monospace;font-size:.85em;color:var(--amber2)}
 .turnaround{margin-top:2.2rem;border-left:3px solid var(--amber);padding:.5rem 0 .5rem 1.4rem;color:var(--muted);line-height:1.8;max-width:760px}
 .turnaround b{color:var(--ink)}
 
+/* about Judy */
+.about{background:var(--bg2);border-top:1px solid var(--line)}
+.about-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:3.6rem;align-items:center}
+.about-photo{margin:0;position:relative;align-self:center;width:100%;aspect-ratio:1/1;background:var(--panel);border-radius:var(--radius)}
+.about-photo::before{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid rgba(233,163,59,.55);border-radius:var(--radius)}
+.about-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;border-radius:var(--radius);border:1px solid var(--line)}
+.about-photo figcaption{position:absolute;z-index:2;left:1.1rem;bottom:1.1rem;background:rgba(8,6,4,.78);backdrop-filter:blur(8px);
+  border:1px solid rgba(246,239,227,.28);border-radius:12px;padding:.75rem 1rem;line-height:1.35}
+.about-photo figcaption b{display:block;font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:1.45rem;letter-spacing:.05em}
+.about-photo figcaption span{color:var(--amber2);font-family:"JetBrains Mono",monospace;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase}
+.about-copy p{color:var(--muted);line-height:1.85;margin:0 0 1.35rem;max-width:620px}
+.about-copy p b{color:var(--ink)}
+.about-motto{font-family:"Bebas Neue",sans-serif;font-size:clamp(1.7rem,3.4vw,2.3rem);letter-spacing:.06em;color:var(--ink);margin:1.9rem 0 .2rem}
+.about-motto span{color:var(--amber)}
+.about-ctas{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:2rem}
+.official-email{display:inline-flex;align-items:center;gap:.6rem;margin-top:1.2rem;color:var(--muted);font-size:.95rem;flex-wrap:wrap}
+.official-email a{color:var(--amber2);font-weight:800;text-decoration:none;border-bottom:1px solid rgba(255,199,102,.45);padding:.2rem 0;overflow-wrap:anywhere}
+.official-email a:hover{border-bottom-color:var(--amber2)}
+
 /* tips */
 .tips{border-top:1px solid var(--line)}
 .tips-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.3rem;margin-top:3rem}
@@ -220,7 +239,9 @@ footer{padding:2.4rem 0 calc(2.4rem + max(env(safe-area-inset-bottom,0px),var(--
 
 @media (max-width:860px){
   section{padding:72px 0}
-  .svc-grid,.prompt-grid,.scene-grid,.brief-grid,.tips-grid{grid-template-columns:1fr}
+  .svc-grid,.prompt-grid,.scene-grid,.brief-grid,.tips-grid,.about-grid{grid-template-columns:1fr}
+  .about-grid{gap:2.6rem}
+  .about-photo{max-width:560px;width:calc(100% - 18px)}
   .svc,.prompt-card,.step,.tip{padding:1.5rem}
   .slot-video .slot-meta{padding:1.25rem 1.3rem 1.45rem}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -257,6 +278,7 @@ footer{padding:2.4rem 0 calc(2.4rem + max(env(safe-area-inset-bottom,0px),var(--
       <a href="#prompts">Prompt library</a>
       <a href="#drama">AI drama</a>
       <a href="#process">Process</a>
+      <a href="#about">Meet Judy</a>
       <a href="#tips">Tips</a>
       <a class="nav-cta" href="#contact">Start a project</a>
     </div>
@@ -495,6 +517,36 @@ footer{padding:2.4rem 0 calc(2.4rem + max(env(safe-area-inset-bottom,0px),var(--
   </div>
 </section>
 
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <figure class="about-photo">
+      <img src="assets/asset-16.jpg" width="1000" height="1000" loading="eager" fetchpriority="high" decoding="async"
+        alt="Judy Samuels smiling in her editing studio, with an editing timeline on the monitor behind her and a Create, Edit, Inspire sign on the wall">
+      <figcaption>
+        <b>Judy Samuels</b>
+        <span>AI video creator &amp; editor</span>
+      </figcaption>
+    </figure>
+    <div class="about-copy">
+      <p class="kicker">Meet Judy</p>
+      <h2 class="title">The creator behind<br>Judy AI Films</h2>
+      <p>Hi, I&rsquo;m <b>Judy Samuels</b>, the AI video creator and editor behind Judy AI Films. I make cinematic AI ads, UGC-style product videos, storytelling pieces and short AI drama with consistent characters and endings that land.</p>
+      <p>My approach is practical and story-first. Before anything is generated, I work out the hook, the script and the shot list, so every scene has a job to do. Then each shot is directed, checked and finished in the edit with sound, captions, colour and your real branding.</p>
+      <p>Whether it is a product that needs to look expensive, a service that needs explaining, or a story that needs telling in under ninety seconds, the goal stays the same: a film people actually finish watching.</p>
+      <div class="skills" style="margin-top:1.8rem">
+        <span>Cinematic AI ads</span><span>UGC-style product videos</span>
+        <span>Storytelling</span><span>AI drama</span>
+      </div>
+      <p class="about-motto">Create. Edit. <span>Inspire.</span></p>
+      <div class="about-ctas">
+        <a class="btn btn-amber" href="mailto:hello.judyaifilms@gmail.com">Email Judy</a>
+        <a class="btn btn-ghost" href="#work">Watch the work</a>
+      </div>
+      <p class="official-email">Official email: <a href="mailto:hello.judyaifilms@gmail.com">hello.judyaifilms@gmail.com</a></p>
+    </div>
+  </div>
+</section>
+
 <section class="tips" id="tips">
   <div class="wrap">
     <p class="kicker">Before you order</p>
@@ -549,7 +601,7 @@ footer{padding:2.4rem 0 calc(2.4rem + max(env(safe-area-inset-bottom,0px),var(--
   <div class="wrap">
     <p class="kicker">Start a project</p>
     <h2 class="title">Build your brief<br>in two minutes</h2>
-    <p class="lede">Fill this in, copy the message, and send it to <b style="color:var(--ink)">judyaifilms on Fiverr</b>. A clear brief gets you an accurate price and timeline first time.</p>
+    <p class="lede">Fill this in, copy the message, and send it by email to <a href="mailto:hello.judyaifilms@gmail.com" style="color:var(--amber2);font-weight:800">hello.judyaifilms@gmail.com</a> or to <b style="color:var(--ink)">judyaifilms on Fiverr</b>. A clear brief gets you an accurate price and timeline first time.</p>
 
     <div class="brief-grid">
       <form id="briefForm" autocomplete="off">
@@ -625,7 +677,7 @@ footer{padding:2.4rem 0 calc(2.4rem + max(env(safe-area-inset-bottom,0px),var(--
         <h3>Your message</h3>
         <p id="briefText"></p>
         <button class="btn btn-amber" id="copyBrief" type="button">Copy brief</button>
-        <p style="color:var(--faint);font-size:.88rem;margin:1rem 0 0">Then paste it into a Fiverr message to judyaifilms. Attach product photos if you have them, they make the result far more accurate.</p>
+        <p style="color:var(--faint);font-size:.88rem;margin:1rem 0 0">Then email it to <a href="mailto:hello.judyaifilms@gmail.com" style="color:var(--amber2);font-weight:800">hello.judyaifilms@gmail.com</a> or paste it into a Fiverr message to judyaifilms. Attach product photos if you have them, they make the result far more accurate.</p>
       </div>
     </div>
 
@@ -654,7 +706,7 @@ footer{padding:2.4rem 0 calc(2.4rem + max(env(safe-area-inset-bottom,0px),var(--
 <footer>
   <div class="wrap foot-in">
     <span><b style="color:var(--muted)">Judy AI Films</b> &middot; Cinematic AI videos for ads, storytelling and social media</span>
-    <span>Find me on Fiverr: <b style="color:var(--muted)">judyaifilms</b></span>
+    <span><a href="mailto:hello.judyaifilms@gmail.com" style="color:var(--muted);font-weight:700">hello.judyaifilms@gmail.com</a> &middot; Fiverr: <b style="color:var(--muted)">judyaifilms</b></span>
   </div>
 </footer>
 
