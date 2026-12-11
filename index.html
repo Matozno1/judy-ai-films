@@ -19,7 +19,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;line-height:1.55;
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;line-height:1.72;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 img{max-width:100%;display:block}
 a{color:inherit}
@@ -29,9 +29,9 @@ button{min-height:42px;cursor:pointer}
 .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
 .display{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;letter-spacing:.02em;line-height:.92}
 .kicker{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--amber2)}
-section{padding:84px 0}
-h2.title{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:clamp(2.6rem,6vw,4.4rem);line-height:.95;margin:.35rem 0 1rem}
-.lede{color:var(--muted);max-width:680px;font-size:1.05rem;margin:0}
+section{padding:108px 0}
+h2.title{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:clamp(2.6rem,6vw,4.4rem);line-height:1;margin:.55rem 0 1.4rem}
+.lede{color:var(--muted);max-width:680px;font-size:1.06rem;line-height:1.8;margin:0}
 .btn{display:inline-flex;align-items:center;gap:.55rem;min-height:48px;padding:.75rem 1.35rem;border-radius:999px;
   border:1px solid transparent;font-weight:800;text-decoration:none;font-size:.95rem;transition:transform .15s,background .15s}
 .btn:hover{transform:translateY(-1px)}
@@ -61,9 +61,9 @@ nav{position:sticky;top:0;z-index:50;background:rgba(8,6,4,.82);backdrop-filter:
 .hero h1{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:clamp(4.2rem,13vw,10.5rem);line-height:.86;margin:.5rem 0 0}
 .hero h1 .amber{color:var(--amber)}
 .hero-sub{font-size:clamp(1.15rem,2.6vw,1.6rem);font-weight:700;max-width:620px;margin:1.1rem 0 .4rem}
-.hero p{color:var(--muted);max-width:580px;margin:0 0 1.6rem}
+.hero p{color:var(--muted);max-width:580px;line-height:1.8;margin:0 0 1.9rem}
 .hero-ctas{display:flex;gap:.8rem;flex-wrap:wrap}
-.chips{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:2rem}
+.chips{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:2.6rem}
 .chip{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
   border:1px solid rgba(246,239,227,.3);border-radius:999px;padding:.45rem .8rem;background:rgba(8,6,4,.5)}
 .chip b{color:var(--amber2);font-weight:600}
@@ -76,11 +76,11 @@ nav{position:sticky;top:0;z-index:50;background:rgba(8,6,4,.82);backdrop-filter:
 @keyframes scroll{to{transform:translateX(-50%)}}
 
 /* services */
-.svc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:2.4rem}
-.svc{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1.7rem}
+.svc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.3rem;margin-top:3rem}
+.svc{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:2.1rem}
 .svc .num{font-family:"JetBrains Mono",monospace;color:var(--amber);font-size:.8rem}
-.svc h3{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:2rem;margin:.5rem 0 .5rem;letter-spacing:.03em}
-.svc p{color:var(--muted);margin:0 0 1rem}
+.svc h3{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:2rem;margin:.7rem 0 .7rem;letter-spacing:.03em}
+.svc p{color:var(--muted);line-height:1.78;margin:0 0 1.35rem}
 .svc ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.45rem}
 .svc li{font-size:.8rem;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:.32rem .7rem}
 
@@ -89,13 +89,14 @@ nav{position:sticky;top:0;z-index:50;background:rgba(8,6,4,.82);backdrop-filter:
 .note{border:1px dashed rgba(233,163,59,.55);background:rgba(233,163,59,.07);border-radius:14px;
   padding:1rem 1.2rem;color:var(--muted);max-width:820px;margin-top:1.4rem}
 .note b{color:var(--amber2)}
-.work-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:1rem;margin-top:2.2rem}
+.work-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:1.3rem;margin-top:2.8rem}
 .slot{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#000;min-height:240px;min-width:0}
 .slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92}
 .slot::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.88),transparent 58%)}
 .slot-wide{grid-column:span 7;aspect-ratio:16/10}
 .slot-tall{grid-column:span 5;aspect-ratio:4/3.4}
 .slot-third{grid-column:span 4;aspect-ratio:4/3.2}
+.slot-half{grid-column:span 6}
 .slot-full{grid-column:span 12;aspect-ratio:21/8}
 .slot-empty{display:flex;align-items:center;justify-content:center;background:
   repeating-linear-gradient(45deg,#14100a 0 14px,#100c07 14px 28px)}
@@ -118,7 +119,9 @@ nav{position:sticky;top:0;z-index:50;background:rgba(8,6,4,.82);backdrop-filter:
 .slot-video.portrait{background:#000}
 .slot-video.portrait video{aspect-ratio:9/16;width:min(100%,320px);margin-inline:auto}
 .slot-video.portrait .slot-meta{background:var(--panel)}
-.slot-video .slot-meta{position:static;padding:1.15rem 1.25rem 1.35rem}
+.slot-video .slot-meta{position:static;padding:1.45rem 1.55rem 1.7rem}
+.slot-video .slot-meta h3{margin:.65rem 0 .45rem}
+.slot-video .slot-meta p{line-height:1.72}
 .slot-video .slot-meta p{max-width:none}
 .slot-meta .sound-hint{margin-top:.55rem;font-family:"JetBrains Mono",monospace;font-size:.7rem;
   letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
@@ -132,13 +135,13 @@ nav{position:sticky;top:0;z-index:50;background:rgba(8,6,4,.82);backdrop-filter:
   color:var(--ink);padding:.8rem 1rem;min-height:48px}
 .search::placeholder{color:var(--faint)}
 .count{color:var(--faint);font-size:.88rem;margin:.8rem 0 0;font-family:"JetBrains Mono",monospace}
-.prompt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.4rem}
-.prompt-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;display:flex;flex-direction:column}
+.prompt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.3rem;margin-top:1.8rem}
+.prompt-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1.9rem;display:flex;flex-direction:column}
 .prompt-top{display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap}
 .cat{font-family:"JetBrains Mono",monospace;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--amber2)}
 .fmt{font-family:"JetBrains Mono",monospace;font-size:.68rem;color:var(--faint)}
-.prompt-card h3{font-size:1.18rem;margin:.55rem 0 .3rem}
-.prompt-card .use{color:var(--muted);font-size:.92rem;margin:0 0 1rem}
+.prompt-card h3{font-size:1.18rem;margin:.75rem 0 .5rem}
+.prompt-card .use{color:var(--muted);font-size:.94rem;line-height:1.72;margin:0 0 1.3rem}
 .prompt-card details{margin-top:auto}
 .prompt-card summary{cursor:pointer;font-weight:800;color:var(--amber2);padding:.6rem 0;min-height:42px}
 .prompt-text{font-family:"JetBrains Mono",monospace;font-size:.8rem;line-height:1.65;white-space:pre-wrap;word-break:break-word;
@@ -147,10 +150,10 @@ nav{position:sticky;top:0;z-index:50;background:rgba(8,6,4,.82);backdrop-filter:
   border-radius:999px;padding:.55rem 1.15rem;font-weight:800;font-size:.88rem}
 .copy-btn:hover{border-color:var(--amber2);color:var(--amber2)}
 .copy-btn.done{background:var(--amber);color:#1a1002;border-color:var(--amber)}
-.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:2.4rem}
-.how div{border-top:2px solid var(--amber);padding-top:1rem}
-.how h3{margin:0 0 .4rem;font-size:1rem}
-.how p{margin:0;color:var(--muted);font-size:.93rem}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6rem;margin-top:3rem}
+.how div{border-top:2px solid var(--amber);padding-top:1.3rem}
+.how h3{margin:0 0 .6rem;font-size:1rem}
+.how p{margin:0;color:var(--muted);font-size:.94rem;line-height:1.75}
 code{font-family:"JetBrains Mono",monospace;font-size:.85em;color:var(--amber2)}
 
 /* drama */
@@ -161,32 +164,40 @@ code{font-family:"JetBrains Mono",monospace;font-size:.85em;color:var(--amber2)}
   background:linear-gradient(0deg,rgba(0,0,0,.9),transparent)}
 .drama-banner figcaption .display{font-size:clamp(2rem,5vw,3.4rem)}
 .drama-banner figcaption p{margin:.2rem 0 0;color:var(--muted);max-width:640px}
-.beats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.6rem}
-.beat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.2rem}
+.beats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.3rem;margin-top:2rem}
+.beat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.6rem}
 .beat .time{font-family:"JetBrains Mono",monospace;color:var(--teal);font-size:.75rem;letter-spacing:.1em}
-.beat h3{margin:.4rem 0 .35rem;font-size:1.02rem}
-.beat p{margin:0;color:var(--muted);font-size:.92rem}
-.scene-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.6rem}
+.beat h3{margin:.55rem 0 .5rem;font-size:1.02rem}
+.beat p{margin:0;color:var(--muted);font-size:.93rem;line-height:1.72}
+.scene-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.3rem;margin-top:2rem}
 .pack-cta{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin-top:1.8rem;
   background:var(--panel2);border:1px solid rgba(233,163,59,.4);border-radius:var(--radius);padding:1.4rem}
 .pack-cta p{margin:0;color:var(--muted);flex:1;min-width:240px}
 
 /* process */
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-top:2.4rem}
-.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.3rem;margin-top:3rem}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1.9rem}
 .step .num{font-family:"Bebas Neue",sans-serif;font-size:2.6rem;color:var(--amber);line-height:1}
-.step h3{margin:.6rem 0 .4rem}
-.step p{margin:0;color:var(--muted);font-size:.93rem}
+.step h3{margin:.8rem 0 .55rem}
+.step p{margin:0;color:var(--muted);font-size:.94rem;line-height:1.75}
 .skills{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.6rem}
 .skills span{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:.5rem .95rem;font-weight:700;font-size:.88rem;color:var(--muted)}
-.turnaround{margin-top:1.6rem;border-left:3px solid var(--amber);padding:.4rem 0 .4rem 1.2rem;color:var(--muted);max-width:760px}
+.turnaround{margin-top:2.2rem;border-left:3px solid var(--amber);padding:.5rem 0 .5rem 1.4rem;color:var(--muted);line-height:1.8;max-width:760px}
 .turnaround b{color:var(--ink)}
+
+/* tips */
+.tips{border-top:1px solid var(--line)}
+.tips-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.3rem;margin-top:3rem}
+.tip{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1.9rem}
+.tip .num{font-family:"JetBrains Mono",monospace;color:var(--amber);font-size:.8rem}
+.tip h3{margin:.65rem 0 .55rem;font-size:1.08rem}
+.tip p{margin:0;color:var(--muted);font-size:.95rem;line-height:1.78}
 
 /* contact / brief */
 .contact{background:var(--bg2);border-top:1px solid var(--line)}
-.brief-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;margin-top:2.4rem;align-items:start}
-.field{margin-bottom:1rem}
-.field label{display:block;font-weight:800;font-size:.9rem;margin-bottom:.4rem}
+.brief-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.4rem;margin-top:3rem;align-items:start}
+.field{margin-bottom:1.35rem}
+.field label{display:block;font-weight:800;font-size:.9rem;margin-bottom:.55rem}
 .field input,.field select,.field textarea{width:100%;background:var(--panel);border:1px solid var(--line);
   border-radius:12px;color:var(--ink);padding:.8rem 1rem;min-height:48px}
 .field textarea{min-height:96px;resize:vertical}
@@ -194,10 +205,10 @@ code{font-family:"JetBrains Mono",monospace;font-size:.85em;color:var(--amber2)}
 .brief-out{background:#0a0705;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;position:sticky;top:84px}
 .brief-out h3{margin:0 0 .8rem;font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:1.7rem;letter-spacing:.04em}
 #briefText{font-family:"JetBrains Mono",monospace;font-size:.82rem;line-height:1.7;white-space:pre-wrap;color:#e9dcc4;margin:0 0 1.2rem}
-.faq{margin-top:3rem;max-width:820px}
-.faq details{border-bottom:1px solid var(--line);padding:.4rem 0}
-.faq summary{cursor:pointer;font-weight:800;padding:.8rem 0;min-height:44px}
-.faq p{color:var(--muted);margin:0 0 1rem}
+.faq{margin-top:3.6rem;max-width:820px}
+.faq details{border-bottom:1px solid var(--line);padding:.55rem 0}
+.faq summary{cursor:pointer;font-weight:800;padding:1rem 0;min-height:44px}
+.faq p{color:var(--muted);line-height:1.78;margin:0 0 1.3rem}
 footer{padding:2.4rem 0 calc(2.4rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   border-top:1px solid var(--line);color:var(--faint);font-size:.9rem}
 .foot-in{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
@@ -208,11 +219,13 @@ footer{padding:2.4rem 0 calc(2.4rem + max(env(safe-area-inset-bottom,0px),var(--
 .hidden{display:none !important}
 
 @media (max-width:860px){
-  section{padding:60px 0}
-  .svc-grid,.prompt-grid,.scene-grid,.brief-grid{grid-template-columns:1fr}
+  section{padding:72px 0}
+  .svc-grid,.prompt-grid,.scene-grid,.brief-grid,.tips-grid{grid-template-columns:1fr}
+  .svc,.prompt-card,.step,.tip{padding:1.5rem}
+  .slot-video .slot-meta{padding:1.25rem 1.3rem 1.45rem}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
   .how,.beats{grid-template-columns:1fr}
-  .slot-wide,.slot-tall,.slot-third,.slot-full{grid-column:span 12;min-height:0}
+  .slot-wide,.slot-tall,.slot-third,.slot-half,.slot-full{grid-column:span 12;min-height:0}
   .slot-full{aspect-ratio:4/3}
   .slot-wide{aspect-ratio:4/3.4}
   .slot-tall{aspect-ratio:4/3}
@@ -244,6 +257,7 @@ footer{padding:2.4rem 0 calc(2.4rem + max(env(safe-area-inset-bottom,0px),var(--
       <a href="#prompts">Prompt library</a>
       <a href="#drama">AI drama</a>
       <a href="#process">Process</a>
+      <a href="#tips">Tips</a>
       <a class="nav-cta" href="#contact">Start a project</a>
     </div>
   </div>
@@ -312,8 +326,7 @@ footer{padding:2.4rem 0 calc(2.4rem + max(env(safe-area-inset-bottom,0px),var(--
   <div class="wrap">
     <p class="kicker">Selected work</p>
     <h2 class="title">Watch the work</h2>
-    <p class="lede">Five finished pieces: a cinematic script-to-screen sample, a UGC-style product ad, a realistic AI promo and both parts of a short AI drama. Press play, sound on.</p>
-    <div class="note"><b>Owner note:</b> the five videos below are your real finished work. The remaining frame is a concept still marking a replaceable product-commercial slot, not client work. Swap it for a real video when you finish one, keep the category label, and delete this note before you share the page.</div>
+    <p class="lede">Six finished pieces: a cinematic script-to-screen sample, a UGC-style product ad, a realistic AI promo, a sparkling-drink product commercial and both parts of a short AI drama. Press play, sound on.</p>
 
     <div class="work-grid">
       <article class="slot slot-wide slot-video">
@@ -344,7 +357,7 @@ footer{padding:2.4rem 0 calc(2.4rem + max(env(safe-area-inset-bottom,0px),var(--
         </div>
       </article>
 
-      <article class="slot slot-third slot-video">
+      <article class="slot slot-wide slot-video">
         <video controls preload="metadata" playsinline poster="assets/asset-07.jpg"
           aria-label="Realistic AI promo video: a presenter in a cafe pitches promo videos for social ads, websites and brands">
           <source src="assets/asset-08.mp4" type="video/mp4">
@@ -358,11 +371,25 @@ footer{padding:2.4rem 0 calc(2.4rem + max(env(safe-area-inset-bottom,0px),var(--
         </div>
       </article>
 
-      <article class="slot slot-third slot-video portrait">
+      <article class="slot slot-tall slot-video portrait">
         <video controls preload="metadata" playsinline poster="assets/asset-09.jpg"
-          aria-label="AI drama sample What Does Adrian Know Part 1: a woman meets Adrian at a luxury hotel, marries him, then finds an old photograph in a desk drawer">
+          aria-label="Lumina Spark product commercial sample: a sparkling citrus drink is poured over ice, a woman takes a sip, and the film closes on a bottle and glass hero shot with citrus and mint">
           <source src="assets/asset-10.mp4" type="video/mp4">
-          Your browser cannot play this video. <a href="assets/asset-10.mp4">Download Part 1 of the AI drama sample</a>.
+          Your browser cannot play this video. <a href="assets/asset-10.mp4">Download the Lumina Spark product commercial</a>.
+        </video>
+        <div class="slot-meta">
+          <span class="slot-tag">Product commercial &middot; 28 sec &middot; 9:16</span>
+          <h3>Lumina Spark product commercial</h3>
+          <p>A sparkling citrus drink poured over ice in macro detail, tasted on camera, then closed with a clean bottle-and-glass hero shot. Warm light, real refreshment, a pack shot that sells.</p>
+          <p class="sound-hint">Finished video &middot; sound on</p>
+        </div>
+      </article>
+
+      <article class="slot slot-half slot-video portrait">
+        <video controls preload="metadata" playsinline poster="assets/asset-11.jpg"
+          aria-label="AI drama sample What Does Adrian Know Part 1: a woman meets Adrian at a luxury hotel, marries him, then finds an old photograph in a desk drawer">
+          <source src="assets/asset-12.mp4" type="video/mp4">
+          Your browser cannot play this video. <a href="assets/asset-12.mp4">Download Part 1 of the AI drama sample</a>.
         </video>
         <div class="slot-meta">
           <span class="slot-tag">AI drama &middot; Part 1 &middot; 60 sec &middot; 9:16</span>
@@ -372,27 +399,17 @@ footer{padding:2.4rem 0 calc(2.4rem + max(env(safe-area-inset-bottom,0px),var(--
         </div>
       </article>
 
-      <article class="slot slot-third slot-video portrait">
-        <video controls preload="metadata" playsinline poster="assets/asset-11.jpg"
+      <article class="slot slot-half slot-video portrait">
+        <video controls preload="metadata" playsinline poster="assets/asset-13.jpg"
           aria-label="AI drama sample What Does Adrian Know Part 2: the bride examines an old photograph dated June 14 2010 in a library, Adrian enters and they confront each other before a Part 3 end card">
-          <source src="assets/asset-12.mp4" type="video/mp4">
-          Your browser cannot play this video. <a href="assets/asset-12.mp4">Download Part 2 of the AI drama sample</a>.
+          <source src="assets/asset-14.mp4" type="video/mp4">
+          Your browser cannot play this video. <a href="assets/asset-14.mp4">Download Part 2 of the AI drama sample</a>.
         </video>
         <div class="slot-meta">
           <span class="slot-tag">AI drama &middot; Part 2 &middot; 59 sec &middot; 9:16</span>
           <h3>What Does Adrian Know? Part 2</h3>
           <p>The bride studies the old photograph, dated June 14, 2010, in the library. Adrian walks in, the confrontation begins, and the end card sets up Part 3.</p>
           <p class="sound-hint">Finished video &middot; sound on</p>
-        </div>
-      </article>
-
-      <article class="slot slot-full">
-        <img src="assets/asset-13.webp" alt="Concept still: an amber perfume bottle on wet black stone in golden light">
-        <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3l16 9-16 9z"/></svg></span>
-        <div class="slot-meta">
-          <span class="slot-tag">Replaceable slot</span>
-          <h3>Product commercial</h3>
-          <p>Your best product hero film goes here. Macro detail, dramatic light, clean pack shot.</p>
         </div>
       </article>
     </div>
@@ -435,7 +452,7 @@ footer{padding:2.4rem 0 calc(2.4rem + max(env(safe-area-inset-bottom,0px),var(--
     <p class="lede">A full mini-drama you can produce today: script structure, a character consistency sheet, and a prompt for every scene, including the product turn. Swap in any product and it becomes a story-led ad.</p>
 
     <figure class="drama-banner">
-      <img src="assets/asset-14.webp" alt="Concept still for the sample drama: Maya in a red coat on a rainy neon street">
+      <img src="assets/asset-15.webp" alt="Concept still for the sample drama: Maya in a red coat on a rainy neon street">
       <figcaption>
         <div class="display">The Last Train Home</div>
         <p>Sample concept, ready to produce. Maya has nine minutes to catch the last train to her sister's wedding rehearsal, one dead phone, and a stranger who keeps appearing.</p>
@@ -475,6 +492,56 @@ footer{padding:2.4rem 0 calc(2.4rem + max(env(safe-area-inset-bottom,0px),var(--
     </div>
 
     <p class="turnaround"><b>Turnaround:</b> it depends on length and complexity. A short product ad is a very different job from a 90 second drama with dialogue, so the deadline is agreed with you before work starts, not guessed here. Message first with your brief and you will get a clear timeline and price before you commit.</p>
+  </div>
+</section>
+
+<section class="tips" id="tips">
+  <div class="wrap">
+    <p class="kicker">Before you order</p>
+    <h2 class="title">Tips for a stronger<br>AI video</h2>
+    <p class="lede">Eight small things that make a big difference to the final film, whether you order one here or make it yourself.</p>
+    <div class="tips-grid">
+      <article class="tip">
+        <span class="num">01</span>
+        <h3>Send clear product photos</h3>
+        <p>Front, side and in-hand shots in good light, plus your logo file if you have one. A film built from your real product always beats one built from a guess.</p>
+      </article>
+      <article class="tip">
+        <span class="num">02</span>
+        <h3>One video, one offer</h3>
+        <p>Pick a single product, a single benefit and a single call to action. A video that tries to say everything usually leaves the viewer remembering nothing.</p>
+      </article>
+      <article class="tip">
+        <span class="num">03</span>
+        <h3>Hook in the first 3 seconds</h3>
+        <p>Open with the result, the problem or your boldest line, not an introduction. Earn the next ten seconds before you explain anything.</p>
+      </article>
+      <article class="tip">
+        <span class="num">04</span>
+        <h3>Share a reference video</h3>
+        <p>One link to a video whose style, pace or energy you like, even from another brand, says more than a page of description.</p>
+      </article>
+      <article class="tip">
+        <span class="num">05</span>
+        <h3>Say where it will run</h3>
+        <p>TikTok and Reels want 9:16, YouTube wants 16:9, feed ads often want 1:1. The format changes how every shot is framed, so decide it first.</p>
+      </article>
+      <article class="tip">
+        <span class="num">06</span>
+        <h3>Approve the script first</h3>
+        <p>Words are cheap to change on paper and expensive after generation. Lock the hook, the lines and the call to action before any scene is made.</p>
+      </article>
+      <article class="tip">
+        <span class="num">07</span>
+        <h3>Plan for silent viewing</h3>
+        <p>Captions carry the message when the sound is off, so every key point should read clearly on screen, not only in the voiceover.</p>
+      </article>
+      <article class="tip">
+        <span class="num">08</span>
+        <h3>Keep dialogue short</h3>
+        <p>One line per shot lip-syncs better, cuts cleaner and is easier to follow. If a line needs two breaths, it is two shots.</p>
+      </article>
+    </div>
   </div>
 </section>
 
