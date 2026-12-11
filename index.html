@@ -51,22 +51,55 @@ nav{position:sticky;top:0;z-index:50;background:rgba(8,6,4,.82);backdrop-filter:
 .nav-cta{color:#1a1002 !important;background:var(--amber)}
 .nav-cta:hover{background:var(--amber2)}
 
-/* hero */
-.hero{position:relative;min-height:calc(100svh - 60px);display:flex;align-items:flex-end;overflow:hidden;padding:0}
-.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
-.hero::after{content:"";position:absolute;inset:0;background:
-  linear-gradient(90deg,rgba(8,6,4,.92) 0%,rgba(8,6,4,.68) 46%,rgba(8,6,4,.12) 78%),
-  linear-gradient(0deg,var(--bg) 2%,transparent 42%)}
-.hero-in{position:relative;z-index:2;padding:72px 0 64px;width:min(1180px,100% - 40px);margin-inline:auto}
-.hero h1{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:clamp(4.2rem,13vw,10.5rem);line-height:.86;margin:.5rem 0 0}
+/* hero: rounded showcase stage, own work stills layered over a soft full-bleed backdrop */
+.hero{padding:16px 16px 22px}
+.hero-stage{position:relative;max-width:1280px;margin-inline:auto;min-height:min(800px,calc(100svh - 92px));
+  border-radius:28px;overflow:hidden;background:#0d0a07;border:1px solid var(--line);
+  display:flex;align-items:center;isolation:isolate}
+.hero-slides{position:absolute;inset:0;z-index:0}
+.hero-slide{position:absolute;inset:0;opacity:0;visibility:hidden;
+  transition:opacity 1.2s ease,visibility 0s linear 1.2s}
+.hero-slide.is-active{opacity:1;visibility:visible;transition:opacity 1.2s ease}
+.hero-slide-bg{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;
+  filter:blur(26px) brightness(.72) saturate(1.15);transform:scale(1.08)}
+.hero-slide.is-active .hero-slide-bg{animation:heroKen 7s ease-out forwards}
+@keyframes heroKen{from{transform:scale(1.08)}to{transform:scale(1.16) translateX(-1.2%)}}
+.hero-stage::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:
+  linear-gradient(90deg,rgba(8,6,4,.95) 0%,rgba(8,6,4,.86) 36%,rgba(8,6,4,.38) 66%,rgba(8,6,4,.14) 100%),
+  linear-gradient(0deg,rgba(8,6,4,.55),transparent 38%)}
+.hero-card{position:absolute;right:clamp(28px,5vw,72px);top:50%;margin:0;
+  transform:translateY(-50%) rotate(1.2deg)}
+.hero-card::before{content:"";position:absolute;inset:-14px 14px 14px -14px;z-index:-1;
+  border:1px solid rgba(246,239,227,.35);border-radius:22px}
+.hero-slide-wide .hero-card{width:min(560px,44vw);aspect-ratio:16/9}
+.hero-slide-portrait .hero-card{width:min(330px,30vw);aspect-ratio:9/16;transform:translateY(-50%) rotate(-1.4deg)}
+.hero-card img{width:100%;height:100%;object-fit:cover;border-radius:20px;
+  border:1px solid rgba(246,239,227,.28);box-shadow:0 34px 80px rgba(0,0,0,.55)}
+.hero-slide.is-active .hero-card img{animation:heroCardKen 7s ease-out forwards}
+@keyframes heroCardKen{from{transform:scale(1)}to{transform:scale(1.045)}}
+.hero-caption{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:.55rem;
+  background:rgba(8,6,4,.74);backdrop-filter:blur(8px);border:1px solid rgba(246,239,227,.3);
+  border-radius:999px;padding:.5rem .85rem;font-family:"JetBrains Mono",monospace;font-size:.68rem;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+.hero-caption i{width:7px;height:7px;border-radius:50%;background:var(--amber2);flex:none}
+.hero-in{position:relative;z-index:2;padding:72px clamp(28px,5.5vw,76px) 104px;max-width:680px}
+.hero h1{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:clamp(4.6rem,9vw,8.4rem);line-height:.86;margin:.5rem 0 0}
 .hero h1 .amber{color:var(--amber)}
-.hero-sub{font-size:clamp(1.15rem,2.6vw,1.6rem);font-weight:700;max-width:620px;margin:1.1rem 0 .4rem}
-.hero p{color:var(--muted);max-width:580px;line-height:1.8;margin:0 0 1.9rem}
+.hero-sub{font-size:clamp(1.15rem,2.6vw,1.55rem);font-weight:700;max-width:560px;margin:1.2rem 0 .5rem}
+.hero p{color:var(--muted);max-width:520px;line-height:1.8;margin:0 0 2rem}
 .hero-ctas{display:flex;gap:.8rem;flex-wrap:wrap}
-.chips{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:2.6rem}
-.chip{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
-  border:1px solid rgba(246,239,227,.3);border-radius:999px;padding:.45rem .8rem;background:rgba(8,6,4,.5)}
-.chip b{color:var(--amber2);font-weight:600}
+.hero-progress{position:absolute;z-index:3;left:clamp(28px,5.5vw,76px);bottom:30px;display:flex;gap:8px}
+.hero-progress button{width:46px;height:28px;min-height:28px;padding:0;background:transparent;border:0;
+  display:flex;align-items:center;appearance:none;-webkit-appearance:none}
+.hero-progress button span{display:block;height:3px;width:100%;border-radius:99px;
+  background:rgba(246,239,227,.32);transition:background .3s}
+.hero-progress button:hover span{background:rgba(246,239,227,.7)}
+.hero-progress button[aria-current="true"] span{background:var(--amber2)}
+@media (max-width:1100px){
+  .hero-slide-wide .hero-card{width:40vw}
+  .hero-slide-portrait .hero-card{width:27vw}
+  .hero p{max-width:440px}
+}
 
 /* marquee */
 .marquee{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:.8rem 0}
@@ -239,6 +272,19 @@ footer{padding:2.4rem 0 calc(2.4rem + max(env(safe-area-inset-bottom,0px),var(--
 
 @media (max-width:860px){
   section{padding:72px 0}
+  .hero{padding:10px 10px 16px}
+  .hero-stage{flex-direction:column;align-items:stretch;min-height:0;border-radius:24px;
+    background:radial-gradient(120% 60% at 15% 0%,rgba(233,163,59,.16),transparent 55%),#0d0a07}
+  .hero-stage::after{background:linear-gradient(180deg,rgba(8,6,4,.3),transparent 42%)}
+  .hero-in{order:1;padding:38px 24px 4px;max-width:none}
+  .hero h1{font-size:clamp(4rem,17vw,5.6rem)}
+  .hero p{max-width:none;margin-bottom:1.6rem}
+  .hero-slides{order:2;position:relative;inset:auto;height:400px;flex:none;
+    margin:24px 14px 4px;border-radius:20px;overflow:hidden}
+  .hero-card{right:50%}
+  .hero-slide-wide .hero-card{width:min(88%,480px);transform:translate(50%,-50%) rotate(1.2deg)}
+  .hero-slide-portrait .hero-card{width:auto;height:min(92%,368px);transform:translate(50%,-50%) rotate(-1.4deg)}
+  .hero-progress{order:3;position:static;padding:12px 24px 22px}
   .svc-grid,.prompt-grid,.scene-grid,.brief-grid,.tips-grid,.about-grid{grid-template-columns:1fr}
   .about-grid{gap:2.6rem}
   .about-photo{max-width:560px;width:calc(100% - 18px)}
@@ -256,14 +302,15 @@ footer{padding:2.4rem 0 calc(2.4rem + max(env(safe-area-inset-bottom,0px),var(--
 }
 @media (max-width:520px){
   .steps,.two{grid-template-columns:1fr}
-  .hero-in{padding:56px 0 48px}
   .wrap{width:calc(100% - 32px)}
-  .hero-in{width:calc(100% - 32px)}
+  .hero-slides{height:360px}
+  .hero-progress button{width:38px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .marquee-track{animation:none}
-  .btn,.toast{transition:none}
+  .btn,.toast,.hero-slide,.hero-progress button span{transition:none}
+  .hero-slide.is-active .hero-slide-bg,.hero-slide.is-active .hero-card img{animation:none}
 }
 </style>
 </head>
@@ -286,22 +333,60 @@ footer{padding:2.4rem 0 calc(2.4rem + max(env(safe-area-inset-bottom,0px),var(--
 </nav>
 
 <header class="hero" id="top">
-  <img class="hero-bg" src="assets/asset-02.webp" alt="A filmmaker silhouette beside a cinema camera on a moody, amber-lit night film set">
-  <div class="hero-in">
-    <p class="kicker">Cinematic AI video studio</p>
-    <h1>JUDY<br><span class="amber">AI FILMS</span></h1>
-    <p class="hero-sub">Stories that sell. Films people actually finish.</p>
-    <p>Cinematic AI videos for ads, brands and social media, plus short AI drama with consistent characters, real conflict and a proper ending. Built from a clear brief, directed shot by shot, and finished with sound, captions and colour.</p>
-    <div class="hero-ctas">
-      <a class="btn btn-amber" href="#prompts">Get the ad prompts</a>
-      <a class="btn btn-ghost" href="#work">Watch the work</a>
+  <div class="hero-stage" id="heroStage" role="region" aria-roledescription="carousel" aria-label="Showcase of Judy AI Films work">
+    <div class="hero-slides">
+      <div class="hero-slide hero-slide-wide is-active">
+        <img class="hero-slide-bg" src="assets/asset-02.jpg" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
+        <figure class="hero-card">
+          <img src="assets/asset-02.jpg" alt="Still from the cinematic storytelling sample: a man searches a dark library by torchlight" fetchpriority="high" decoding="async">
+          <figcaption class="hero-caption"><i aria-hidden="true"></i>Cinematic storytelling</figcaption>
+        </figure>
+      </div>
+      <div class="hero-slide hero-slide-portrait" aria-hidden="true">
+        <img class="hero-slide-bg" src="assets/asset-03.jpg" alt="" aria-hidden="true" decoding="async">
+        <figure class="hero-card">
+          <img src="assets/asset-03.jpg" alt="Still from the Lumina Spark product commercial: a sparkling citrus drink beside its bottle" decoding="async">
+          <figcaption class="hero-caption"><i aria-hidden="true"></i>Product commercial</figcaption>
+        </figure>
+      </div>
+      <div class="hero-slide hero-slide-wide" aria-hidden="true">
+        <img class="hero-slide-bg" src="assets/asset-04.jpg" alt="" aria-hidden="true" decoding="async">
+        <figure class="hero-card">
+          <img src="assets/asset-04.jpg" alt="Still from the UGC-style skincare ad: a creator holds a serum bottle up to camera" decoding="async">
+          <figcaption class="hero-caption"><i aria-hidden="true"></i>UGC-style ad</figcaption>
+        </figure>
+      </div>
+      <div class="hero-slide hero-slide-portrait" aria-hidden="true">
+        <img class="hero-slide-bg" src="assets/asset-05.jpg" alt="" aria-hidden="true" decoding="async">
+        <figure class="hero-card">
+          <img src="assets/asset-05.jpg" alt="Still from the AI drama What Does Adrian Know: the bride stares at an old photograph" decoding="async">
+          <figcaption class="hero-caption"><i aria-hidden="true"></i>AI drama</figcaption>
+        </figure>
+      </div>
+      <div class="hero-slide hero-slide-wide" aria-hidden="true">
+        <img class="hero-slide-bg" src="assets/asset-06.jpg" alt="" aria-hidden="true" decoding="async">
+        <figure class="hero-card">
+          <img src="assets/asset-06.jpg" alt="Still from the realistic AI promo: a presenter speaks to camera in a cafe" decoding="async">
+          <figcaption class="hero-caption"><i aria-hidden="true"></i>AI promo</figcaption>
+        </figure>
+      </div>
     </div>
-    <div class="chips">
-      <span class="chip"><b>Ads</b> &amp; commercials</span>
-      <span class="chip"><b>Product</b> films</span>
-      <span class="chip"><b>UGC-style</b> social</span>
-      <span class="chip"><b>AI drama</b> 60 to 90 sec</span>
-      <span class="chip">9:16 &middot; 1:1 &middot; 16:9</span>
+    <div class="hero-in">
+      <p class="kicker">Cinematic AI video studio</p>
+      <h1>JUDY<br><span class="amber">AI FILMS</span></h1>
+      <p class="hero-sub">Stories that sell. Films people actually finish.</p>
+      <p>Cinematic AI videos for ads, brands and social media, plus short AI drama with consistent characters, real conflict and a proper ending. Directed shot by shot, finished with sound, captions and colour.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-amber" href="#work">Watch the work</a>
+        <a class="btn btn-ghost" href="#prompts">Get the ad prompts</a>
+      </div>
+    </div>
+    <div class="hero-progress" role="group" aria-label="Choose showcase slide">
+      <button type="button" aria-label="Show cinematic storytelling" aria-current="true"><span></span></button>
+      <button type="button" aria-label="Show product commercial" aria-current="false"><span></span></button>
+      <button type="button" aria-label="Show UGC-style ad" aria-current="false"><span></span></button>
+      <button type="button" aria-label="Show AI drama" aria-current="false"><span></span></button>
+      <button type="button" aria-label="Show AI promo" aria-current="false"><span></span></button>
     </div>
   </div>
 </header>
@@ -352,10 +437,10 @@ footer{padding:2.4rem 0 calc(2.4rem + max(env(safe-area-inset-bottom,0px),var(--
 
     <div class="work-grid">
       <article class="slot slot-wide slot-video">
-        <video controls preload="metadata" playsinline poster="assets/asset-03.jpg"
+        <video controls preload="metadata" playsinline poster="assets/asset-02.jpg"
           aria-label="Cinematic storytelling sample: a man with a torch searches a dark library">
-          <source src="assets/asset-04.mp4" type="video/mp4">
-          Your browser cannot play this video. <a href="assets/asset-04.mp4">Download the cinematic storytelling sample</a>.
+          <source src="assets/asset-07.mp4" type="video/mp4">
+          Your browser cannot play this video. <a href="assets/asset-07.mp4">Download the cinematic storytelling sample</a>.
         </video>
         <div class="slot-meta">
           <span class="slot-tag">Cinematic storytelling &middot; 23 sec</span>
@@ -366,10 +451,10 @@ footer{padding:2.4rem 0 calc(2.4rem + max(env(safe-area-inset-bottom,0px),var(--
       </article>
 
       <article class="slot slot-tall slot-video">
-        <video controls preload="metadata" playsinline poster="assets/asset-05.jpg"
+        <video controls preload="metadata" playsinline poster="assets/asset-04.jpg"
           aria-label="UGC-style skincare serum ad: a creator talks to camera and applies the serum">
-          <source src="assets/asset-06.mp4" type="video/mp4">
-          Your browser cannot play this video. <a href="assets/asset-06.mp4">Download the skincare serum ad</a>.
+          <source src="assets/asset-08.mp4" type="video/mp4">
+          Your browser cannot play this video. <a href="assets/asset-08.mp4">Download the skincare serum ad</a>.
         </video>
         <div class="slot-meta">
           <span class="slot-tag">UGC-style product ad &middot; 35 sec</span>
@@ -380,10 +465,10 @@ footer{padding:2.4rem 0 calc(2.4rem + max(env(safe-area-inset-bottom,0px),var(--
       </article>
 
       <article class="slot slot-wide slot-video">
-        <video controls preload="metadata" playsinline poster="assets/asset-07.jpg"
+        <video controls preload="metadata" playsinline poster="assets/asset-06.jpg"
           aria-label="Realistic AI promo video: a presenter in a cafe pitches promo videos for social ads, websites and brands">
-          <source src="assets/asset-08.mp4" type="video/mp4">
-          Your browser cannot play this video. <a href="assets/asset-08.mp4">Download the AI promo video</a>.
+          <source src="assets/asset-09.mp4" type="video/mp4">
+          Your browser cannot play this video. <a href="assets/asset-09.mp4">Download the AI promo video</a>.
         </video>
         <div class="slot-meta">
           <span class="slot-tag">AI promo / social ad &middot; 28 sec</span>
@@ -394,7 +479,7 @@ footer{padding:2.4rem 0 calc(2.4rem + max(env(safe-area-inset-bottom,0px),var(--
       </article>
 
       <article class="slot slot-tall slot-video portrait">
-        <video controls preload="metadata" playsinline poster="assets/asset-09.jpg"
+        <video controls preload="metadata" playsinline poster="assets/asset-03.jpg"
           aria-label="Lumina Spark product commercial sample: a sparkling citrus drink is poured over ice, a woman takes a sip, and the film closes on a bottle and glass hero shot with citrus and mint">
           <source src="assets/asset-10.mp4" type="video/mp4">
           Your browser cannot play this video. <a href="assets/asset-10.mp4">Download the Lumina Spark product commercial</a>.
@@ -408,10 +493,10 @@ footer{padding:2.4rem 0 calc(2.4rem + max(env(safe-area-inset-bottom,0px),var(--
       </article>
 
       <article class="slot slot-half slot-video portrait">
-        <video controls preload="metadata" playsinline poster="assets/asset-11.jpg"
+        <video controls preload="metadata" playsinline poster="assets/asset-05.jpg"
           aria-label="AI drama sample What Does Adrian Know Part 1: a woman meets Adrian at a luxury hotel, marries him, then finds an old photograph in a desk drawer">
-          <source src="assets/asset-12.mp4" type="video/mp4">
-          Your browser cannot play this video. <a href="assets/asset-12.mp4">Download Part 1 of the AI drama sample</a>.
+          <source src="assets/asset-11.mp4" type="video/mp4">
+          Your browser cannot play this video. <a href="assets/asset-11.mp4">Download Part 1 of the AI drama sample</a>.
         </video>
         <div class="slot-meta">
           <span class="slot-tag">AI drama &middot; Part 1 &middot; 60 sec &middot; 9:16</span>
@@ -422,10 +507,10 @@ footer{padding:2.4rem 0 calc(2.4rem + max(env(safe-area-inset-bottom,0px),var(--
       </article>
 
       <article class="slot slot-half slot-video portrait">
-        <video controls preload="metadata" playsinline poster="assets/asset-13.jpg"
+        <video controls preload="metadata" playsinline poster="assets/asset-12.jpg"
           aria-label="AI drama sample What Does Adrian Know Part 2: the bride examines an old photograph dated June 14 2010 in a library, Adrian enters and they confront each other before a Part 3 end card">
-          <source src="assets/asset-14.mp4" type="video/mp4">
-          Your browser cannot play this video. <a href="assets/asset-14.mp4">Download Part 2 of the AI drama sample</a>.
+          <source src="assets/asset-13.mp4" type="video/mp4">
+          Your browser cannot play this video. <a href="assets/asset-13.mp4">Download Part 2 of the AI drama sample</a>.
         </video>
         <div class="slot-meta">
           <span class="slot-tag">AI drama &middot; Part 2 &middot; 59 sec &middot; 9:16</span>
@@ -474,7 +559,7 @@ footer{padding:2.4rem 0 calc(2.4rem + max(env(safe-area-inset-bottom,0px),var(--
     <p class="lede">A full mini-drama you can produce today: script structure, a character consistency sheet, and a prompt for every scene, including the product turn. Swap in any product and it becomes a story-led ad.</p>
 
     <figure class="drama-banner">
-      <img src="assets/asset-15.webp" alt="Concept still for the sample drama: Maya in a red coat on a rainy neon street">
+      <img src="assets/asset-14.webp" alt="Concept still for the sample drama: Maya in a red coat on a rainy neon street">
       <figcaption>
         <div class="display">The Last Train Home</div>
         <p>Sample concept, ready to produce. Maya has nine minutes to catch the last train to her sister's wedding rehearsal, one dead phone, and a stranger who keeps appearing.</p>
@@ -520,7 +605,7 @@ footer{padding:2.4rem 0 calc(2.4rem + max(env(safe-area-inset-bottom,0px),var(--
 <section class="about" id="about">
   <div class="wrap about-grid">
     <figure class="about-photo">
-      <img src="assets/asset-16.jpg" width="1000" height="1000" loading="eager" fetchpriority="high" decoding="async"
+      <img src="assets/asset-15.jpg" width="1000" height="1000" loading="eager" fetchpriority="high" decoding="async"
         alt="Judy Samuels smiling in her editing studio, with an editing timeline on the monitor behind her and a Create, Edit, Inspire sign on the wall">
       <figcaption>
         <b>Judy Samuels</b>
@@ -1060,6 +1145,53 @@ buildBrief();
 document.getElementById("copyBrief").addEventListener("click", function(){
   copyText(buildBrief(), this, "Brief copied. Paste it into a Fiverr message to judyaifilms.");
 });
+
+/* Hero showcase: slow crossfade through the work stills. Pauses on hover,
+   focus, when off-screen or the tab is hidden, and never auto-plays for
+   reduced-motion visitors (the progress bars still work by hand). */
+(function(){
+  var stage = document.getElementById("heroStage");
+  if(!stage) return;
+  var slides = Array.prototype.slice.call(stage.querySelectorAll(".hero-slide"));
+  var buttons = Array.prototype.slice.call(stage.querySelectorAll(".hero-progress button"));
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var idx = 0, timer = null, paused = false, visible = true;
+  function show(n){
+    idx = (n + slides.length) % slides.length;
+    slides.forEach(function(s, i){
+      s.classList.toggle("is-active", i === idx);
+      if(i === idx) s.removeAttribute("aria-hidden"); else s.setAttribute("aria-hidden", "true");
+    });
+    buttons.forEach(function(b, i){
+      b.setAttribute("aria-current", i === idx ? "true" : "false");
+    });
+  }
+  function stop(){ if(timer){ clearInterval(timer); timer = null; } }
+  function start(){
+    stop();
+    if(reduce.matches || paused || !visible || document.hidden) return;
+    timer = setInterval(function(){ show(idx + 1); }, 5500);
+  }
+  buttons.forEach(function(b, i){
+    b.addEventListener("click", function(){ show(i); start(); });
+  });
+  stage.addEventListener("mouseenter", function(){ paused = true; stop(); });
+  stage.addEventListener("mouseleave", function(){ paused = false; start(); });
+  stage.addEventListener("focusin", function(){ paused = true; stop(); });
+  stage.addEventListener("focusout", function(e){
+    if(!stage.contains(e.relatedTarget)){ paused = false; start(); }
+  });
+  document.addEventListener("visibilitychange", start);
+  if(reduce.addEventListener) reduce.addEventListener("change", start);
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(entries){
+      visible = entries[0].isIntersecting;
+      start();
+    }, {threshold: 0.2}).observe(stage);
+  }
+  show(0);
+  start();
+})();
 
 /* Only one portfolio video plays at a time, so the soundtracks never overlap. */
 var workVideos = document.querySelectorAll(".slot-video video");
