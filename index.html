@@ -159,6 +159,16 @@ nav{position:sticky;top:0;z-index:50;background:rgba(8,6,4,.82);backdrop-filter:
 .slot-meta .sound-hint{margin-top:.55rem;font-family:"JetBrains Mono",monospace;font-size:.7rem;
   letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
 
+
+/* arranged work: landscape left, portrait right */
+.work-columns{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.85fr);gap:1.6rem;align-items:start;margin-top:2.8rem}
+.work-column{display:grid;gap:1.3rem;min-width:0}
+.column-label{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--amber2);margin:0}
+.landscape-card,.portrait-card{grid-column:auto;width:100%}
+.landscape-card video{aspect-ratio:16/9}
+.portrait-card video{width:min(100%,360px)}
+@media(max-width:900px){.work-columns{grid-template-columns:1fr}.portrait-column{margin-top:1rem}}
+
 /* prompts */
 .filters{display:flex;gap:.5rem;flex-wrap:wrap;margin:2rem 0 1rem}
 .filter-btn{background:var(--panel);color:var(--muted);border:1px solid var(--line);border-radius:999px;
@@ -435,8 +445,10 @@ footer{padding:2.4rem 0 calc(2.4rem + max(env(safe-area-inset-bottom,0px),var(--
     <h2 class="title">Watch the work</h2>
     <p class="lede">Eleven finished pieces: a cinematic script-to-screen sample, UGC-style product ads, a realistic AI promo, restaurant, real estate and jewellery films, product commercials and both parts of a short AI drama. Press play, sound on.</p>
 
-    <div class="work-grid">
-      <article class="slot slot-wide slot-video">
+    <div class="work-columns">
+      <div class="work-column landscape-column" aria-label="Landscape videos">
+        <p class="column-label">Landscape films</p>
+      <article class="slot slot-video landscape-card">
         <video controls preload="metadata" playsinline poster="assets/asset-02.jpg"
           aria-label="Cinematic storytelling sample: a man with a torch searches a dark library">
           <source src="assets/asset-07.mp4" type="video/mp4">
@@ -449,8 +461,7 @@ footer{padding:2.4rem 0 calc(2.4rem + max(env(safe-area-inset-bottom,0px),var(--
           <p class="sound-hint">Finished video &middot; sound on</p>
         </div>
       </article>
-
-      <article class="slot slot-tall slot-video">
+      <article class="slot slot-video landscape-card">
         <video controls preload="metadata" playsinline poster="assets/asset-04.jpg"
           aria-label="UGC-style skincare serum ad: a creator talks to camera and applies the serum">
           <source src="assets/asset-08.mp4" type="video/mp4">
@@ -463,8 +474,7 @@ footer{padding:2.4rem 0 calc(2.4rem + max(env(safe-area-inset-bottom,0px),var(--
           <p class="sound-hint">Finished video &middot; sound on</p>
         </div>
       </article>
-
-      <article class="slot slot-wide slot-video">
+      <article class="slot slot-video landscape-card">
         <video controls preload="metadata" playsinline poster="assets/asset-06.jpg"
           aria-label="Realistic AI promo video: a presenter in a cafe pitches promo videos for social ads, websites and brands">
           <source src="assets/asset-09.mp4" type="video/mp4">
@@ -477,22 +487,7 @@ footer{padding:2.4rem 0 calc(2.4rem + max(env(safe-area-inset-bottom,0px),var(--
           <p class="sound-hint">Finished video &middot; sound on</p>
         </div>
       </article>
-
-      <article class="slot slot-tall slot-video portrait">
-        <video controls preload="metadata" playsinline poster="assets/asset-21.jpg"
-          aria-label="Restaurant and cafe ad sample: latte art, brunch served to a couple, then the couple entering the cafe in the evening">
-          <source src="assets/asset-20.mp4" type="video/mp4">
-          Your browser cannot play this video. <a href="assets/asset-20.mp4">Download the restaurant and cafe ad</a>.
-        </video>
-        <div class="slot-meta">
-          <span class="slot-tag">Restaurant / cafe ad &middot; 40 sec &middot; 9:16</span>
-          <h3>Mornings taste better here</h3>
-          <p>A vertical cafe film built around the moments a guest is choosing: fresh coffee, warm croissants and slow brunch, ending with an invitation to take a seat. Portfolio sample.</p>
-          <p class="sound-hint">Finished video &middot; sound on</p>
-        </div>
-      </article>
-
-      <article class="slot slot-wide slot-video">
+      <article class="slot slot-video landscape-card">
         <video controls preload="metadata" playsinline poster="assets/asset-23.jpg"
           aria-label="Real estate house tour sample: a modern British home exterior, hallway and bright open-plan living space">
           <source src="assets/asset-22.mp4" type="video/mp4">
@@ -505,36 +500,7 @@ footer{padding:2.4rem 0 calc(2.4rem + max(env(safe-area-inset-bottom,0px),var(--
           <p class="sound-hint">Finished video &middot; sound on</p>
         </div>
       </article>
-
-      <article class="slot slot-tall slot-video portrait">
-        <video controls preload="metadata" playsinline poster="assets/asset-25.jpg"
-          aria-label="AURELLE silver necklace jewellery commercial sample: a woman wears a silver pendant necklace beside a window, ending on a pendant close-up">
-          <source src="assets/asset-24.mp4" type="video/mp4">
-          Your browser cannot play this video. <a href="assets/asset-24.mp4">Download the AURELLE necklace commercial</a>.
-        </video>
-        <div class="slot-meta">
-          <span class="slot-tag">Jewellery commercial &middot; 23 sec &middot; 9:16</span>
-          <h3>AURELLE, The Silver Collection</h3>
-          <p>A vertical jewellery film showing the piece worn, the pendant detail up close, and the brand name placed exactly where a client brand would sit. Portfolio sample with sample brand name.</p>
-          <p class="sound-hint">Finished video &middot; sound on</p>
-        </div>
-      </article>
-
-      <article class="slot slot-tall slot-video portrait">
-        <video controls preload="metadata" playsinline poster="assets/asset-03.jpg"
-          aria-label="Lumina Spark product commercial sample: a sparkling citrus drink is poured over ice, a woman takes a sip, and the film closes on a bottle and glass hero shot with citrus and mint">
-          <source src="assets/asset-10.mp4" type="video/mp4">
-          Your browser cannot play this video. <a href="assets/asset-10.mp4">Download the Lumina Spark product commercial</a>.
-        </video>
-        <div class="slot-meta">
-          <span class="slot-tag">Product commercial &middot; 28 sec &middot; 9:16</span>
-          <h3>Lumina Spark product commercial</h3>
-          <p>A sparkling citrus drink poured over ice in macro detail, tasted on camera, then closed with a clean bottle-and-glass hero shot. Warm light, real refreshment, a pack shot that sells.</p>
-          <p class="sound-hint">Finished video &middot; sound on</p>
-        </div>
-      </article>
-
-      <article class="slot slot-wide slot-video">
+      <article class="slot slot-video landscape-card">
         <video controls preload="metadata" playsinline poster="assets/asset-17.jpg"
           aria-label="AETHER headphones cinematic product commercial sample: rain droplets on the ear cups, a city rooftop at night, then a woman wearing the headphones in calm window light">
           <source src="assets/asset-16.mp4" type="video/mp4">
@@ -547,8 +513,49 @@ footer{padding:2.4rem 0 calc(2.4rem + max(env(safe-area-inset-bottom,0px),var(--
           <p class="sound-hint">Finished video &middot; sound on</p>
         </div>
       </article>
-
-      <article class="slot slot-tall slot-video portrait">
+      </div>
+      <div class="work-column portrait-column" aria-label="Portrait videos">
+        <p class="column-label">Portrait films</p>
+      <article class="slot slot-video portrait portrait-card">
+        <video controls preload="metadata" playsinline poster="assets/asset-21.jpg"
+          aria-label="Restaurant and cafe ad sample: latte art, brunch served to a couple, then the couple entering the cafe in the evening">
+          <source src="assets/asset-20.mp4" type="video/mp4">
+          Your browser cannot play this video. <a href="assets/asset-20.mp4">Download the restaurant and cafe ad</a>.
+        </video>
+        <div class="slot-meta">
+          <span class="slot-tag">Restaurant / cafe ad &middot; 40 sec &middot; 9:16</span>
+          <h3>Mornings taste better here</h3>
+          <p>A vertical cafe film built around the moments a guest is choosing: fresh coffee, warm croissants and slow brunch, ending with an invitation to take a seat. Portfolio sample.</p>
+          <p class="sound-hint">Finished video &middot; sound on</p>
+        </div>
+      </article>
+      <article class="slot slot-video portrait portrait-card">
+        <video controls preload="metadata" playsinline poster="assets/asset-25.jpg"
+          aria-label="AURELLE silver necklace jewellery commercial sample: a woman wears a silver pendant necklace beside a window, ending on a pendant close-up">
+          <source src="assets/asset-24.mp4" type="video/mp4">
+          Your browser cannot play this video. <a href="assets/asset-24.mp4">Download the AURELLE necklace commercial</a>.
+        </video>
+        <div class="slot-meta">
+          <span class="slot-tag">Jewellery commercial &middot; 23 sec &middot; 9:16</span>
+          <h3>AURELLE, The Silver Collection</h3>
+          <p>A vertical jewellery film showing the piece worn, the pendant detail up close, and the brand name placed exactly where a client brand would sit. Portfolio sample with sample brand name.</p>
+          <p class="sound-hint">Finished video &middot; sound on</p>
+        </div>
+      </article>
+      <article class="slot slot-video portrait portrait-card">
+        <video controls preload="metadata" playsinline poster="assets/asset-03.jpg"
+          aria-label="Lumina Spark product commercial sample: a sparkling citrus drink is poured over ice, a woman takes a sip, and the film closes on a bottle and glass hero shot with citrus and mint">
+          <source src="assets/asset-10.mp4" type="video/mp4">
+          Your browser cannot play this video. <a href="assets/asset-10.mp4">Download the Lumina Spark product commercial</a>.
+        </video>
+        <div class="slot-meta">
+          <span class="slot-tag">Product commercial &middot; 28 sec &middot; 9:16</span>
+          <h3>Lumina Spark product commercial</h3>
+          <p>A sparkling citrus drink poured over ice in macro detail, tasted on camera, then closed with a clean bottle-and-glass hero shot. Warm light, real refreshment, a pack shot that sells.</p>
+          <p class="sound-hint">Finished video &middot; sound on</p>
+        </div>
+      </article>
+      <article class="slot slot-video portrait portrait-card">
         <video controls preload="metadata" playsinline poster="assets/asset-19.jpg"
           aria-label="BlendGo portable blender vertical UGC product demo sample: a creator in her kitchen adds fruit and milk, blends a smoothie with one button and holds up the finished drink">
           <source src="assets/asset-18.mp4" type="video/mp4">
@@ -561,8 +568,7 @@ footer{padding:2.4rem 0 calc(2.4rem + max(env(safe-area-inset-bottom,0px),var(--
           <p class="sound-hint">Finished video &middot; sound on</p>
         </div>
       </article>
-
-      <article class="slot slot-half slot-video portrait">
+      <article class="slot slot-video portrait portrait-card">
         <video controls preload="metadata" playsinline poster="assets/asset-05.jpg"
           aria-label="AI drama sample What Does Adrian Know Part 1: a woman meets Adrian at a luxury hotel, marries him, then finds an old photograph in a desk drawer">
           <source src="assets/asset-11.mp4" type="video/mp4">
@@ -575,8 +581,7 @@ footer{padding:2.4rem 0 calc(2.4rem + max(env(safe-area-inset-bottom,0px),var(--
           <p class="sound-hint">Finished video &middot; sound on</p>
         </div>
       </article>
-
-      <article class="slot slot-half slot-video portrait">
+      <article class="slot slot-video portrait portrait-card">
         <video controls preload="metadata" playsinline poster="assets/asset-12.jpg"
           aria-label="AI drama sample What Does Adrian Know Part 2: the bride examines an old photograph dated June 14 2010 in a library, Adrian enters and they confront each other before a Part 3 end card">
           <source src="assets/asset-13.mp4" type="video/mp4">
@@ -589,6 +594,7 @@ footer{padding:2.4rem 0 calc(2.4rem + max(env(safe-area-inset-bottom,0px),var(--
           <p class="sound-hint">Finished video &middot; sound on</p>
         </div>
       </article>
+      </div>
     </div>
   </div>
 </section>
